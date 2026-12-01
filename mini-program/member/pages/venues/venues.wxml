@@ -1,0 +1,35 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-small">场地预约 · {{date}}</view>
+    <view class="hero-name">按时段预订</view>
+    <view class="hero-small" style="margin-top:8rpx">支持连续时段合并下单，15 分钟内未支付自动释放</view>
+  </view>
+
+  <scroll-view scroll-x class="venue-strip">
+    <view wx:for="{{venues}}" wx:key="id" class="venue-chip {{item.id === venueId ? 'active' : ''}}"
+      data-id="{{item.id}}" bindtap="pick">
+      {{item.name}}
+    </view>
+  </scroll-view>
+
+  <view class="section">
+    <view class="section-title">可用时段</view>
+    <view class="slot-grid">
+      <view wx:for="{{slots}}" wx:key="id" class="slot {{item.status !== 'FREE' ? 'disabled' : ''}} {{item.selected ? 'active' : ''}}"
+        data-id="{{item.id}}" bindtap="toggle">
+        <view class="slot-time">{{item.startTime}}-{{item.endTime}}</view>
+        <view class="slot-price">¥{{item.price}}</view>
+        <view class="slot-status">{{item.status === 'FREE' ? (item.selected ? '已选' : '可订') : (item.status === 'HELD' ? '锁定中' : '已订')}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!slots.length}}">当天暂无可订时段</view>
+  </view>
+
+  <view class="booking-bar">
+    <view>
+      <view class="bar-amount">¥{{amount}}</view>
+      <view class="bar-note">已选 {{selectedIds.length}} 个时段</view>
+    </view>
+    <view class="btn-primary" bindtap="submit">{{submitting ? '提交中…' : '预约并支付'}}</view>
+  </view>
+</view>

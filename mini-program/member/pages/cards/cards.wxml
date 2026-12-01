@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="section">
+    <view class="section-head"><view class="section-title">卡包</view><view class="section-more">点击卡片查看流水</view></view>
+    <view wx:for="{{cards}}" wx:key="id" data-card="{{item}}" bindtap="showFlows"
+      class="member-card {{item.cardType === 'TIMES' ? 'times' : (item.cardType === 'PT' ? 'pt' : (item.cardType === 'CASH' ? 'cash' : 'period'))}}">
+      <view style="display:flex;justify-content:space-between">
+        <view class="badge">{{item.cardType === 'TIMES' ? '次卡' : (item.cardType === 'PT' ? '私教课时包' : (item.cardType === 'CASH' ? '储值卡' : '期限卡'))}}</view>
+        <view class="badge">{{item.status === 'ACTIVE' ? '生效中' : (item.status === 'FROZEN' ? '已冻结' : item.status)}}</view>
+      </view>
+      <view class="num" wx:if="{{item.cardType === 'CASH'}}">¥{{item.balance}}</view>
+      <view class="num" wx:elif="{{item.cardType === 'TIMES'}}">{{item.remainTimes}}<text style="font-size:26rpx"> / {{item.totalTimes}} 次</text></view>
+      <view class="num" wx:elif="{{item.cardType === 'PT'}}">{{item.remainLessons}}<text style="font-size:26rpx"> / {{item.totalLessons}} 节</text></view>
+      <view class="num" wx:else style="font-size:34rpx">有效期至 {{item.expireDate}}</view>
+      <view class="foot"><text>{{item.cardNo}}</text><text>到期 {{item.expireDate}}</text></view>
+    </view>
+    <view class="empty" wx:if="{{!cards.length}}">暂无会员卡，请到店开卡</view>
+  </view>
+</view>

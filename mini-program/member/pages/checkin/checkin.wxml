@@ -1,0 +1,31 @@
+<view class="page">
+  <view class="section">
+    <view class="section-head"><view class="section-title">签到码</view><view class="section-more">到店出示，由前台扫码</view></view>
+
+    <view class="qr-code" wx:if="{{active}}">
+      <view style="font-size:24rpx;color:#9aa3b2">预约签到凭证</view>
+      <view class="code">{{active.qrCode}}</view>
+      <view style="font-size:26rpx;font-weight:700">{{active.title}}</view>
+      <view style="font-size:22rpx;color:#8a94a3;margin-top:8rpx">{{active.startTime}} · {{active.coachName}}</view>
+      <view style="font-size:22rpx;color:#8a94a3;margin-top:4rpx">{{active.storeName}} · {{active.room}}</view>
+      <view style="display:flex;gap:16rpx;margin-top:26rpx">
+        <view class="btn-primary" style="flex:1" bindtap="copy">复制签到码</view>
+        <view class="btn-ghost" style="flex:1;line-height:2.2" bindtap="scan">扫码核销</view>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{bookings.length > 1}}" style="margin:0 24rpx">
+      <view class="section-title" style="font-size:26rpx;margin-bottom:12rpx">其他待签到预约</view>
+      <view wx:for="{{bookings}}" wx:key="bookingId" data-index="{{index}}" bindtap="select"
+        style="padding:18rpx 0;border-bottom:1rpx solid #f2f4f7">
+        <view class="order-title" style="font-size:26rpx">{{item.title}}</view>
+        <view class="order-no">{{item.startTime}} · {{item.storeName}}</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!active}}">
+      暂无待签到预约
+      <view class="btn-primary" style="display:inline-block;margin-top:24rpx" bindtap="goSchedule">去约课</view>
+    </view>
+  </view>
+</view>

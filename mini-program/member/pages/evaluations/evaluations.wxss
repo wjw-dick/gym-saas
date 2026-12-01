@@ -1,0 +1,54 @@
+.field-value {
+  color: #4a5565;
+  font-size: 26rpx;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.star {
+  font-size: 48rpx;
+  color: #e5e7eb;
+  margin-right: 12rpx;
+}
+
+.star.active {
+  color: #ff9f1c;
+}
+
+.score-text {
+  font-size: 24rpx;
+  color: #8a94a3;
+  margin-left: 10rpx;
+}
+
+.textarea {
+  width: 100%;
+  height: 150rpx;
+  background: #f7f8fa;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  font-size: 26rpx;
+  box-sizing: border-box;
+}
+
+.eval-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.eval-time {
+  font-size: 20rpx;
+  color: #9aa3b2;
+}
+
+.eval-content {
+  font-size: 24rpx;
+  color: #4a5565;
+  margin-top: 12rpx;
+  line-height: 1.7;
+}

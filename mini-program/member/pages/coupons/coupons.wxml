@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-small">优惠券</view>
+    <view class="hero-name">我的卡券</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title" style="margin-bottom:18rpx">可领取</view>
+    <view class="coupon-card" wx:for="{{available}}" wx:key="id">
+      <view class="coupon-left">
+        <view class="coupon-value">¥{{item.discountAmount}}</view>
+        <view class="coupon-threshold">满 {{item.thresholdAmount}} 可用</view>
+      </view>
+      <view class="coupon-body">
+        <view class="coupon-name">{{item.name}}</view>
+        <view class="coupon-meta">有效期至 {{item.validTo}}</view>
+      </view>
+      <view class="btn-primary" data-id="{{item.id}}" bindtap="receive">领取</view>
+    </view>
+    <view class="empty" wx:if="{{!available.length}}">暂无可领取优惠券</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title" style="margin-bottom:18rpx">我的卡券</view>
+    <view class="coupon-card" wx:for="{{mine}}" wx:key="id">
+      <view class="coupon-left">
+        <view class="coupon-value">{{item.value}}</view>
+        <view class="coupon-threshold">{{item.threshold}}</view>
+      </view>
+      <view class="coupon-body">
+        <view class="coupon-name">{{item.name}}</view>
+        <view class="coupon-meta">{{item.label}} · 有效期至 {{item.validTo}}</view>
+      </view>
+      <view class="tag {{item.status === 'UNUSED' ? 'green' : 'gray'}}">{{item.statusText}}</view>
+    </view>
+    <view class="empty" wx:if="{{!mine.length}}">暂无卡券</view>
+  </view>
+</view>

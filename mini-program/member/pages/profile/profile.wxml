@@ -1,0 +1,39 @@
+<view class="page">
+  <view class="hero" style="padding-bottom:40rpx">
+    <view style="display:flex;align-items:center;gap:24rpx">
+      <view class="avatar">{{profile.name ? profile.name[0] : '会'}}</view>
+      <view>
+        <view style="font-size:38rpx;font-weight:700">{{profile.name || member.name}}</view>
+        <view class="hero-small" style="margin-top:6rpx">{{profile.memberNo}} · {{profile.phoneMask}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="quick-grid" style="margin-top:-30rpx">
+    <view class="quick-item" bindtap="goCards"><view class="hero-stat" style="background:#fff3ec"><text style="color:#e4561f">{{cards.length}}</text><label style="color:#8a94a3">会员卡</label></view></view>
+    <view class="quick-item" bindtap="goOrders"><view class="hero-stat" style="background:#eaf2ff"><text style="color:#1a73e8">{{bookings.length}}</text><label style="color:#8a94a3">预约</label></view></view>
+    <view class="quick-item" bindtap="goBodyTests"><view class="hero-stat" style="background:#e9f9f0"><text style="color:#0f9d58">测</text><label style="color:#8a94a3">体测</label></view></view>
+    <view class="quick-item" bindtap="goMessages"><view class="hero-stat" style="background:#f4f6f8"><text style="color:#4a5565">信</text><label style="color:#8a94a3">消息</label></view></view>
+  </view>
+
+  <view class="section">
+    <view class="cell-group">
+      <view class="cell" bindtap="goCheckin"><text>我的签到码</text><text class="arrow">›</text></view>
+      <view class="cell" bindtap="goCards"><text>我的卡包</text><text class="arrow">›</text></view>
+      <view class="cell" bindtap="goOrders"><text>我的订单</text><text class="arrow">›</text></view>
+      <view class="cell" bindtap="goVenues"><text>场地预约</text><text class="arrow">›</text></view>
+      <view class="cell" bindtap="goCoupons"><text>我的卡券</text><text class="arrow">›</text></view>
+      <view class="cell" bindtap="goBodyTests"><text>体测记录</text><text class="arrow">›</text></view>
+      <view class="cell" bindtap="goEvaluations"><text>课程评价</text><text class="arrow">›</text></view>
+      <view class="cell" bindtap="goCoaches"><text>教练团队</text><text class="arrow">›</text></view>
+      <view class="cell" bindtap="goMessages"><text>消息中心</text><text class="arrow">›</text></view>
+    </view>
+
+    <view class="cell-group">
+      <view class="cell"><text>品牌</text><text style="color:#9aa3b2">{{member.tenantName}}</text></view>
+      <view class="cell"><text>会员号</text><text style="color:#9aa3b2">{{profile.memberNo}}</text></view>
+    </view>
+
+    <view class="btn-ghost" style="margin-top:30rpx;color:#d93025;border-color:#fdecec" bindtap="logout">退出登录</view>
+  </view>
+</view>

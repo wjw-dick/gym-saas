@@ -1,0 +1,12 @@
+{
+  "pages": ["pages/login/login", "pages/home/home"],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#101827",
+    "navigationBarTitleText": "力刻教练端",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,78 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-small">渠道商工作台</view>
+    <view class="hero-name">{{user.name}}</view>
+    <view style="font-size:22rpx;color:rgba(255,255,255,.55);margin-top:8rpx">推广码 {{summary.promoCode}}</view>
+    <view style="font-size:22rpx;color:rgba(255,255,255,.55);margin-top:8rpx">已提现 ¥{{summary.commissionWithdrawn || 0}} · 审核中 ¥{{summary.withdrawPending || 0}}</view>
+    <view style="display:flex;gap:36rpx;margin-top:24rpx">
+      <view><text style="font-size:38rpx;font-weight:700">{{reports.length}}</text><text style="display:block;font-size:22rpx;color:rgba(255,255,255,.55)">报单</text></view>
+      <view><text style="font-size:38rpx;font-weight:700">¥{{summary.commissionAvailable || 0}}</text><text style="display:block;font-size:22rpx;color:rgba(255,255,255,.55)">可提现佣金</text></view>
+    </view>
+  </view>
+
+  <view class="stat-grid">
+    <view class="stat"><text>¥{{summary.creditLimit || 0}}</text><label>授信额度</label></view>
+    <view class="stat"><text>¥{{summary.creditUsed || 0}}</text><label>已占用</label></view>
+    <view class="stat"><text>¥{{summary.commissionTotal || 0}}</text><label>累计佣金</label></view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">提交报单</view>
+    <view class="form-card">
+      <view class="field"><text>客户姓名</text><input value="{{form.customerName}}" data-field="customerName" bindinput="onForm" /></view>
+      <view class="field"><text>客户电话</text><input value="{{form.customerPhone}}" type="number" data-field="customerPhone" bindinput="onForm" /></view>
+      <view class="field"><text>成交金额</text><input value="{{form.amount}}" type="digit" data-field="amount" bindinput="onForm" /></view>
+      <view class="btn" style="margin-top:24rpx" bindtap="submit">提交报单</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">我的报单</view>
+    <view class="card" wx:for="{{reports}}" wx:key="id">
+      <view class="row">
+        <view>
+          <view class="title">{{item.reportNo}}</view>
+          <view class="meta">{{item.customerName}} · ¥{{item.amount}}</view>
+        </view>
+        <view class="tag {{item.status === 'APPROVED' ? 'green' : ''}}">{{item.status === 'APPROVED' ? '已通过' : (item.status === 'REJECTED' ? '已驳回' : '待审核')}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!reports.length}}">暂无报单</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">佣金提现</view>
+    <view class="form-card">
+      <view class="field"><text>提现金额</text><input value="{{withdrawForm.amount}}" type="digit" data-field="amount" bindinput="onWithdrawForm" placeholder="不超过可提现佣金" /></view>
+      <view class="field"><text>收款人</text><input value="{{withdrawForm.accountName}}" data-field="accountName" bindinput="onWithdrawForm" /></view>
+      <view class="field"><text>收款账号</text><input value="{{withdrawForm.accountNo}}" data-field="accountNo" bindinput="onWithdrawForm" /></view>
+      <view class="field"><text>开户行</text><input value="{{withdrawForm.bankName}}" data-field="bankName" bindinput="onWithdrawForm" /></view>
+      <view class="btn" style="margin-top:24rpx" bindtap="applyWithdraw">申请提现</view>
+    </view>
+    <view class="card" wx:for="{{withdrawals}}" wx:key="id">
+      <view class="row">
+        <view>
+          <view class="title">{{item.withdrawNo}}</view>
+          <view class="meta">¥{{item.amount}} · {{item.timeText}}</view>
+        </view>
+        <view class="tag {{item.status === 'PAID' ? 'green' : ''}}">{{item.statusText}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!withdrawals.length}}">暂无提现记录</view>
+  </view>
+
+  <view class="section" wx:if="{{subChannels.length}}">
+    <view class="section-title">下级渠道</view>
+    <view class="card" wx:for="{{subChannels}}" wx:key="id">
+      <view class="row">
+        <view>
+          <view class="title">{{item.name}}</view>
+          <view class="meta">{{item.contact}} · 佣金 {{item.commissionRate}}% · 推广码 {{item.promoCode}}</view>
+        </view>
+        <view class="tag green">L{{item.level}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view style="padding:30rpx 24rpx"><view class="btn ghost" bindtap="logout">退出登录</view></view>
+</view>

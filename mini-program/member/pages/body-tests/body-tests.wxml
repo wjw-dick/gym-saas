@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-small">体测记录</view>
+    <view class="hero-name">身体数据趋势</view>
+  </view>
+
+  <view class="section" style="margin-top:-40rpx">
+    <view class="card" wx:for="{{tests}}" wx:key="id">
+      <view class="test-head">
+        <view class="test-date">{{item.testDate}}</view>
+        <view class="tag">{{item.coachId ? '教练录入' : '门店录入'}}</view>
+      </view>
+      <view class="test-grid">
+        <view class="test-item"><text>{{item.weight || '-'}}</text><label>体重 kg</label></view>
+        <view class="test-item"><text>{{item.bodyFat || '-'}}</text><label>体脂 %</label></view>
+        <view class="test-item"><text>{{item.muscle || '-'}}</text><label>肌肉 kg</label></view>
+        <view class="test-item"><text>{{item.waist || '-'}}</text><label>腰围 cm</label></view>
+      </view>
+      <view class="test-remark" wx:if="{{item.remark}}">{{item.remark}}</view>
+    </view>
+    <view class="empty" wx:if="{{!tests.length}}">暂无体测记录，可联系教练录入</view>
+  </view>
+</view>

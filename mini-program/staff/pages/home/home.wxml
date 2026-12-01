@@ -1,0 +1,62 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-small">今日带教 · {{date}}</view>
+    <view class="hero-name">{{user.name}}</view>
+    <view style="display:flex;gap:30rpx;margin-top:24rpx">
+      <view><text style="font-size:38rpx;font-weight:700">{{stats.booked}}</text><text style="display:block;font-size:22rpx;color:rgba(255,255,255,.55)">今日预约</text></view>
+      <view><text style="font-size:38rpx;font-weight:700">{{stats.checkedIn}}</text><text style="display:block;font-size:22rpx;color:rgba(255,255,255,.55)">已签到</text></view>
+      <view><text style="font-size:38rpx;font-weight:700">{{schedules.length}}</text><text style="display:block;font-size:22rpx;color:rgba(255,255,255,.55)">今日课次</text></view>
+    </view>
+  </view>
+
+  <view class="scan" bindtap="scan">扫码核销签到码</view>
+
+  <view class="section" wx:if="{{pending.length}}">
+    <view class="section-title">待确认私教（{{pending.length}}）</view>
+    <view class="card" wx:for="{{pending}}" wx:key="id">
+      <view class="row">
+        <view>
+          <view class="title">{{item.memberName}} · {{item.courseTitle}}</view>
+          <view class="meta">{{item.timeText}}</view>
+        </view>
+        <view class="tag orange">待确认</view>
+      </view>
+      <view style="display:flex;gap:16rpx;margin-top:16rpx">
+        <view class="btn small primary" data-item="{{item}}" bindtap="confirmPt">接受</view>
+        <view class="btn small ghost" data-item="{{item}}" bindtap="rejectPt">拒绝</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">今日课表</view>
+    <view class="card" wx:for="{{schedules}}" wx:key="id" data-item="{{item}}" bindtap="showRoster">
+      <view class="row">
+        <view>
+          <view class="title">{{item.time}} · {{item.title}}</view>
+          <view class="meta">{{item.room}} · 报名 {{item.booked}} / {{item.quota}} · 已签到 {{item.checkedIn}}</view>
+        </view>
+        <view class="tag">{{item.status === 'PUBLISHED' ? '已发布' : item.status}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!schedules.length}}">今天暂无排课</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">到店名单（最近）</view>
+    <view class="card" wx:for="{{bookings}}" wx:key="id">
+      <view class="row">
+        <view>
+          <view class="title" style="font-size:28rpx">{{item.memberName}}</view>
+          <view class="meta">{{item.courseTitle}} · {{item.phoneMask}}</view>
+        </view>
+        <view class="tag">{{item.status === 'CHECKED_IN' ? '已签到' : (item.status === 'WAITLIST' ? '候补' : '待签到')}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!bookings.length}}">暂无预约</view>
+  </view>
+
+  <view style="padding:30rpx 24rpx">
+    <view class="btn ghost" bindtap="logout">退出登录</view>
+  </view>
+</view>

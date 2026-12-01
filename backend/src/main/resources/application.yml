@@ -1,0 +1,77 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  tomcat:
+    threads:
+      max: 200
+      min-spare: 20
+
+spring:
+  application:
+    name: gym-saas
+  profiles:
+    active: dev
+  jackson:
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+gym:
+  jwt:
+    secret: gym-saas-2026-secret-key-must-be-at-least-64-characters-long-for-hs512-alg
+    expire-minutes: 120
+  tenant:
+    ignore-tables:
+      - platform_account
+      - platform_tenant
+      - platform_plan
+      - platform_bill
+      - platform_announcement
+      - platform_announcement_read
+      - platform_audit
+      - platform_init_template
+  storage:
+    type: local
+    local-path: ./.runtime/uploads
+    url-prefix: /api/files
+  wechat:
+    mock: true
+  pay:
+    mock: true
+
+logging:
+  level:
+    com.gymsaas: info
+    org.springframework.security: warn
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never

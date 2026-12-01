@@ -1,0 +1,51 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://mysql:3306/gym_saas?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_general_ci&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USERNAME:gym}
+    password: ${DB_PASSWORD:Gym@2026}
+    hikari:
+      maximum-pool-size: 30
+      connection-timeout: 30000
+  data:
+    redis:
+      host: ${REDIS_HOST:redis}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 3s
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+      continue-on-error: false
+      encoding: UTF-8
+
+gym:
+  jwt:
+    secret: ${JWT_SECRET:gym-saas-prod-secret-key-must-be-at-least-64-characters-long-change-me}
+    expire-minutes: 120
+  storage:
+    type: local
+    local-path: ${STORAGE_PATH:/data/uploads}
+    url-prefix: /api/files
+  crypto:
+    key: ${CRYPTO_KEY:gym-saas-2026-aes-key-32-bytes!!}
+  wechat:
+    mock: ${WECHAT_MOCK:true}
+  pay:
+    mock: ${PAY_MOCK:true}
+
+logging:
+  level:
+    com.gymsaas: info
+    org.springframework.security: warn
+  file:
+    name: /data/logs/backend.log
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

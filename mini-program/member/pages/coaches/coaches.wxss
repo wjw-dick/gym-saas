@@ -1,0 +1,46 @@
+.coach-card {
+  display: flex;
+  gap: 22rpx;
+  align-items: flex-start;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b35, #ffb08a);
+  color: #fff;
+  text-align: center;
+  line-height: 100rpx;
+  font-size: 40rpx;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.coach-body {
+  flex: 1;
+}
+
+.coach-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.coach-name {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.coach-meta {
+  font-size: 22rpx;
+  color: #8a94a3;
+  margin-top: 6rpx;
+}
+
+.coach-intro {
+  font-size: 24rpx;
+  color: #4a5565;
+  margin-top: 10rpx;
+  line-height: 1.7;
+}

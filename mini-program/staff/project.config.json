@@ -1,0 +1,8 @@
+{
+  "description": "力刻教练/员工端小程序（演示）",
+  "setting": { "urlCheck": false, "es6": true, "enhance": true, "minified": true },
+  "compileType": "miniprogram",
+  "libVersion": "3.0.0",
+  "appid": "touristappid",
+  "projectname": "likefit-staff"
+}

@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/login/login",
+    "pages/schedule/schedule",
+    "pages/cards/cards",
+    "pages/orders/orders",
+    "pages/checkin/checkin",
+    "pages/profile/profile",
+    "pages/venues/venues",
+    "pages/coupons/coupons",
+    "pages/messages/messages",
+    "pages/body-tests/body-tests",
+    "pages/evaluations/evaluations",
+    "pages/coaches/coaches"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#101827",
+    "navigationBarTitleText": "力刻健身",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f6f8"
+  },
+  "tabBar": {
+    "color": "#9aa3b2",
+    "selectedColor": "#ff6b35",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/home/home", "text": "首页" },
+      { "pagePath": "pages/schedule/schedule", "text": "约课" },
+      { "pagePath": "pages/cards/cards", "text": "卡包" },
+      { "pagePath": "pages/orders/orders", "text": "订单" },
+      { "pagePath": "pages/profile/profile", "text": "我的" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

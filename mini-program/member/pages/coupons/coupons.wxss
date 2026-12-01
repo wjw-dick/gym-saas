@@ -1,0 +1,42 @@
+.coupon-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  background: #fff;
+  border-radius: 22rpx;
+  padding: 24rpx;
+  margin-bottom: 18rpx;
+}
+
+.coupon-left {
+  width: 150rpx;
+  text-align: center;
+  border-right: 1rpx dashed #eef0f3;
+}
+
+.coupon-value {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #e4561f;
+}
+
+.coupon-threshold {
+  font-size: 20rpx;
+  color: #9aa3b2;
+  margin-top: 4rpx;
+}
+
+.coupon-body {
+  flex: 1;
+}
+
+.coupon-name {
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.coupon-meta {
+  font-size: 22rpx;
+  color: #8a94a3;
+  margin-top: 8rpx;
+}

@@ -1,0 +1,88 @@
+.venue-strip {
+  white-space: nowrap;
+  padding: 24rpx 24rpx 8rpx;
+}
+
+.venue-chip {
+  display: inline-block;
+  padding: 16rpx 28rpx;
+  margin-right: 14rpx;
+  background: #fff;
+  border: 1rpx solid #eef0f3;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #4a5565;
+}
+
+.venue-chip.active {
+  background: #151b26;
+  border-color: #151b26;
+  color: #fff;
+}
+
+.slot-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 18rpx;
+}
+
+.slot {
+  width: calc(33.33% - 11rpx);
+  background: #fff;
+  border: 1rpx solid #eef0f3;
+  border-radius: 18rpx;
+  padding: 20rpx 10rpx;
+  text-align: center;
+}
+
+.slot.active {
+  border-color: #ff6b35;
+  background: #fff3ec;
+}
+
+.slot.disabled {
+  background: #f2f3f5;
+  color: #b6bdc8;
+}
+
+.slot-time {
+  font-size: 24rpx;
+  font-weight: 600;
+}
+
+.slot-price {
+  font-size: 28rpx;
+  font-weight: 800;
+  margin-top: 6rpx;
+}
+
+.slot-status {
+  font-size: 20rpx;
+  color: #9aa3b2;
+  margin-top: 4rpx;
+}
+
+.booking-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  padding: 20rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1rpx solid #f0f2f5;
+}
+
+.bar-amount {
+  font-size: 40rpx;
+  font-weight: 800;
+  color: #e4561f;
+}
+
+.bar-note {
+  font-size: 22rpx;
+  color: #9aa3b2;
+}

@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-small">供应商工作台</view>
+    <view class="hero-name">{{user.name}}</view>
+    <view style="display:flex;gap:36rpx;margin-top:24rpx">
+      <view><text style="font-size:38rpx;font-weight:700">{{orders.length}}</text><text style="display:block;font-size:22rpx;color:rgba(255,255,255,.55)">供货单</text></view>
+      <view><text style="font-size:38rpx;font-weight:700">{{statements.length}}</text><text style="display:block;font-size:22rpx;color:rgba(255,255,255,.55)">对账单</text></view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">供货单</view>
+    <view class="card" wx:for="{{orders}}" wx:key="id">
+      <view class="row">
+        <view>
+          <view class="title">{{item.orderNo}}</view>
+          <view class="meta">¥{{item.amount}} · {{item.createdAt}}</view>
+        </view>
+        <view class="tag {{item.status === 'RECONCILED' ? 'green' : ''}}">{{item.status}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!orders.length}}">暂无供货单</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">对账单</view>
+    <view class="card" wx:for="{{statements}}" wx:key="id">
+      <view class="row">
+        <view>
+          <view class="title">{{item.period}} 对账</view>
+          <view class="meta">系统 ¥{{item.systemAmount}} · 供应商 ¥{{item.supplierAmount}}</view>
+          <view class="meta" wx:if="{{item.status === 'PAID'}}">付款单 {{item.paymentNo}} · {{item.paidAt}}</view>
+        </view>
+        <view class="tag {{item.status === 'PAID' || item.status === 'CONFIRMED' ? 'green' : ''}}">{{item.status === 'PAID' ? '已付款' : (item.status === 'CONFIRMED' ? '已确认' : '待确认')}}</view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!statements.length}}">暂无对账单</view>
+  </view>
+
+  <view style="padding:30rpx 24rpx"><view class="btn ghost" bindtap="logout">退出登录</view></view>
+</view>

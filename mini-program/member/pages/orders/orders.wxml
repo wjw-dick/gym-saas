@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="section">
+    <view class="section-head"><view class="section-title">订单</view><view class="section-more">支付与退款可追溯</view></view>
+    <view class="card order-card" wx:for="{{orders}}" wx:key="id">
+      <view class="top">
+        <view>
+          <view class="order-title">{{item.title}}</view>
+          <view class="order-no">{{item.orderNo}}</view>
+        </view>
+        <view style="text-align:right">
+          <view class="order-amount">¥{{item.payAmount}}</view>
+          <view class="tag {{item.status === 'PAID' ? 'green' : (item.status === 'PENDING' || item.status === 'PAYING' ? 'orange' : 'gray')}}">{{item.statusText}}</view>
+        </view>
+      </view>
+      <view class="order-foot">
+        <view style="font-size:22rpx;color:#9aa3b2">{{item.time}}</view>
+        <view style="display:flex;gap:12rpx">
+          <view wx:if="{{item.status === 'PENDING' || item.status === 'PAYING'}}" class="btn-primary" data-order="{{item}}" bindtap="pay">去支付</view>
+          <view wx:if="{{item.status === 'PAID' || item.status === 'PARTIAL_REFUND'}}" class="btn-ghost" data-order="{{item}}" bindtap="refund">申请退款</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!orders.length}}">暂无订单</view>
+  </view>
+</view>

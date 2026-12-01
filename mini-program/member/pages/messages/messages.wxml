@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="section" style="padding-top:28rpx">
+    <view class="section-title" style="margin-bottom:18rpx">消息中心</view>
+    <view class="card msg-card" wx:for="{{messages}}" wx:key="id" data-item="{{item}}" bindtap="read">
+      <view class="msg-top">
+        <view class="msg-title">
+          <view class="dot" wx:if="{{item.unread}}"></view>{{item.title}}
+        </view>
+        <view class="msg-time">{{item.timeText}}</view>
+      </view>
+      <view class="msg-content">{{item.content}}</view>
+    </view>
+    <view class="empty" wx:if="{{!messages.length}}">暂无消息</view>
+  </view>
+</view>

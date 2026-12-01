@@ -1,0 +1,27 @@
+<view class="login-page">
+  <view style="font-size:52rpx;font-weight:800">LIKEFIT</view>
+  <view class="login-title">今天，也要<br />好好训练。</view>
+  <view class="login-sub">登录会员中心，查课表、约团课、看卡账与签到码。</view>
+
+  <view class="login-form">
+    <view class="field">
+      <text>品牌编码</text>
+      <input value="{{tenantCode}}" data-field="tenantCode" bindinput="onInput" placeholder="demo" />
+    </view>
+    <view class="field">
+      <text>手机号</text>
+      <input value="{{phone}}" data-field="phone" type="number" maxlength="11" bindinput="onInput" placeholder="11 位手机号" />
+    </view>
+    <view class="field">
+      <text>验证码</text>
+      <input value="{{code}}" data-field="code" type="number" maxlength="6" bindinput="onInput" placeholder="123456" />
+      <view style="font-size:24rpx;color:#e4561f" bindtap="sendCode">获取验证码</view>
+    </view>
+    <view class="login-btn" bindtap="submit">{{loading ? '登录中…' : '进入会员中心'}}</view>
+    <view class="wx-btn" bindtap="wxLogin">微信一键登录（演示）</view>
+  </view>
+
+  <view class="login-demo">
+    演示账号：品牌 demo，手机号 13800000001，验证码 123456。\n微信登录在演示环境使用 mock code2session，正式环境替换为真实 AppID 后生效。
+  </view>
+</view>

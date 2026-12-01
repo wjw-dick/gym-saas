@@ -1,0 +1,28 @@
+# 运行期与构建产物
+.runtime/
+node_modules/
+dist/
+target/
+backend/target/
+web-console/node_modules/
+web-console/dist/
+web-h5/node_modules/
+web-h5/dist/
+web-site/node_modules/
+web-site/dist/
+flutter-app/.dart_tool/
+flutter-app/build/
+flutter-app/.packages
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# 本地环境
+.env
+.env.local
+
+# 临时脚本
+build/_inspect_bt.py

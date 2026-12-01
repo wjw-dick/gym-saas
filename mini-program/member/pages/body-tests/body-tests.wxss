@@ -1,0 +1,40 @@
+.test-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.test-date {
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.test-grid {
+  display: flex;
+  margin-top: 20rpx;
+  background: #f8f9fb;
+  border-radius: 16rpx;
+  padding: 18rpx 0;
+}
+
+.test-item {
+  flex: 1;
+  text-align: center;
+}
+
+.test-item text {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.test-item label {
+  font-size: 20rpx;
+  color: #9aa3b2;
+}
+
+.test-remark {
+  font-size: 22rpx;
+  color: #6b7686;
+  margin-top: 14rpx;
+}

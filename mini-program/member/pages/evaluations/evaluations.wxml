@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="section" style="padding-top:28rpx">
+    <view class="section-title" style="margin-bottom:18rpx">评价已上课</view>
+    <view class="card">
+      <picker range="{{bookings}}" range-key="label" value="{{scheduleIndex}}" bindchange="onPick">
+        <view class="field">
+          <text>选择课程</text>
+          <view class="field-value">{{bookings.length ? bookings[scheduleIndex].label : '暂无可评价课程'}} ›</view>
+        </view>
+      </picker>
+      <view class="stars">
+        <view wx:for="{{[1,2,3,4,5]}}" wx:key="*this" class="star {{item <= score ? 'active' : ''}}"
+          data-score="{{item}}" bindtap="onScore">★</view>
+        <text class="score-text">{{score}} 分</text>
+      </view>
+      <textarea class="textarea" value="{{content}}" bindinput="onContent" maxlength="200" placeholder="说说这次训练的感受…" />
+      <view class="btn-primary" style="margin-top:24rpx" bindtap="submit">{{submitting ? '提交中…' : '提交评价'}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title" style="margin-bottom:18rpx">我的评价</view>
+    <view class="card" wx:for="{{evaluations}}" wx:key="id">
+      <view class="eval-head">
+        <view class="tag orange">{{item.score}} 分</view>
+        <view class="eval-time">{{item.timeText}}</view>
+      </view>
+      <view class="eval-content">{{item.content || '未填写文字评价'}}</view>
+    </view>
+    <view class="empty" wx:if="{{!evaluations.length}}">还没有评价记录</view>
+  </view>
+</view>

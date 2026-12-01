@@ -1,0 +1,53 @@
+<view class="page">
+  <scroll-view scroll-x class="day-strip">
+    <view wx:for="{{days}}" wx:key="value" class="day-chip {{item.value === selectedDate ? 'active' : ''}}"
+      data-value="{{item.value}}" bindtap="selectDate">
+      {{item.week}}
+      <text>{{item.label}}</text>
+    </view>
+  </scroll-view>
+
+  <view class="filter-row">
+    <view class="tab {{tab === 0 ? 'active' : ''}}" data-tab="0" bindtap="switchTab">课表</view>
+    <view class="tab {{tab === 1 ? 'active' : ''}}" data-tab="1" bindtap="switchTab">我的预约</view>
+  </view>
+
+  <view class="section" wx:if="{{tab === 0}}">
+    <view class="card class-card" wx:for="{{schedules}}" wx:key="id">
+      <view class="class-time"><text>{{item.time}}</text><label>{{item.duration}}min</label></view>
+      <view class="class-body">
+        <view class="class-title">{{item.title}}</view>
+        <view class="class-meta">{{item.coachName}} · {{item.storeName}} · {{item.room}}</view>
+        <view class="class-tags">
+          <view class="tag green">余 {{item.remainQuota}} 位</view>
+          <view class="tag">消耗 {{item.consumeTimes}} 次</view>
+        </view>
+      </view>
+      <view class="btn-primary {{item.booked ? 'disabled' : ''}}" data-item="{{item}}" bindtap="book">
+        {{item.booked ? '已约' : (item.remainQuota > 0 ? '预约' : '候补')}}
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!schedules.length}}">当天暂无课程</view>
+  </view>
+
+  <view class="section" wx:else>
+    <view class="card" wx:for="{{bookings}}" wx:key="bookingId">
+      <view class="top">
+        <view>
+          <view class="order-title">{{item.title}}</view>
+          <view class="order-no">{{item.startTime}} · {{item.coachName}} · {{item.storeName}}</view>
+        </view>
+        <view class="tag orange">{{item.statusText}}</view>
+      </view>
+      <view class="order-no" wx:if="{{item.note}}" style="color:#d9501a">{{item.note}}</view>
+      <view class="order-foot">
+        <view style="font-size:22rpx;color:#9aa3b2">{{item.status === 'WAITLIST' ? '候补第 ' + (item.waitlistNo || '-') + ' 位' : (item.qrCode ? '签到码 ' + item.qrCode : '')}}</view>
+        <view style="display:flex;gap:12rpx">
+          <view class="btn-ghost" wx:if="{{item.canCheckin}}" bindtap="goCheckin">签到码</view>
+          <view class="btn-ghost" wx:if="{{item.canCancel}}" data-item="{{item}}" bindtap="cancel">取消</view>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:if="{{!bookings.length}}">暂无预约</view>
+  </view>
+</view>

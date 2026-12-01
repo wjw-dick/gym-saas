@@ -1,0 +1,14 @@
+<view class="login-page">
+  <view style="font-size:50rpx;font-weight:800">LIKEFIT STAFF</view>
+  <view class="login-title">教练 / 员工端</view>
+  <view style="font-size:24rpx;color:rgba(255,255,255,.55)">今日课表、扫码核销与到店名单</view>
+
+  <view class="login-form">
+    <view class="field"><text>租户编码</text><input value="{{tenantCode}}" data-field="tenantCode" bindinput="onInput" /></view>
+    <view class="field"><text>登录账号</text><input value="{{loginName}}" data-field="loginName" bindinput="onInput" /></view>
+    <view class="field"><text>密码</text><input value="{{password}}" password data-field="password" bindinput="onInput" /></view>
+    <view class="login-btn" bindtap="submit">{{loading ? '登录中…' : '登录员工端'}}</view>
+  </view>
+
+  <view class="demo">演示账号：demo / admin / Admin@123。教练与店长账号可在租户后台创建。</view>
+</view>
